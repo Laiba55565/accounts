@@ -1,0 +1,11 @@
+<h2>User Profiles</h2>
+<a href="{% url 'logout' %}">Logout</a>
+<ul>
+    {% for profile in profiles %}
+        <li>
+            {{ profile.user.username }} | {{ profile.bio }}
+            <a href="{% url 'profile_update' profile.pk %}">Edit</a>
+            <a href="{% url 'profile_delete' profile.pk %}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
